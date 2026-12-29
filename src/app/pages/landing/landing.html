@@ -1,0 +1,108 @@
+<ng-container *transloco="let t">
+  <header class="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-5 py-4">
+    <app-logo />
+    <div class="flex items-center gap-1">
+      <app-preferences />
+      <a appButton variant="ghost" routerLink="/auth/login" class="max-sm:hidden">{{ t('auth.login.title') }}</a>
+    </div>
+  </header>
+  <main class="grow">
+    <section
+      class="mx-auto grid w-full max-w-6xl items-center gap-x-14 gap-y-12 px-5 pt-8 pb-20 lg:grid-cols-[1.1fr_1fr]"
+    >
+      <div class="flex flex-col items-start gap-6">
+        <h1 class="sm:text-8xl font-display text-6xl leading-none text-balance text-fg rtl:leading-snug">
+          {{ t('landing.title') }}
+        </h1>
+        <p class="max-w-md text-lg text-pretty text-fg-muted">{{ t('landing.text') }}</p>
+        <a appButton size="lg" routerLink="/demo" class="h-13! px-7! text-lg!">{{ t('landing.open') }}</a>
+      </div>
+      <!-- A page the visitor fills in, and the pen marks. -->
+      <div class="relative rounded-sm exercise-page pt-[2.25rem] pb-[4.5rem] shadow-overlay sm:rotate-1">
+        <div class="flex justify-between ps-[4.25rem] pe-5 text-fg">
+          <span class="font-display text-2xl">{{ t('landing.name') }}</span>
+        </div>
+        @if (isDone()) {
+          <app-red-mark class="absolute! end-6 top-4 text-4xl" [text]="mark() + ' / ' + sums.length" />
+        }
+        <ol class="mt-[2.25rem] flex flex-col gap-[2.25rem]">
+          @for (question of sums; track question.sum; let index = $index) {
+            <li class="relative ps-[4.25rem]">
+              @if (given()[index] !== undefined) {
+                <app-red-tick class="absolute start-2 top-0 h-8 w-9" [isRight]="given()[index] === question.right" />
+              } @else {
+                <span aria-hidden="true" class="absolute start-0 w-[3.25rem] text-center text-fg-muted">{{
+                  index + 1
+                }}</span>
+              }
+              <span class="flex flex-wrap items-center gap-x-4 text-fg">
+                <bdi
+                  dir="ltr"
+                  class="w-36 font-display text-2xl whitespace-nowrap sm:w-40 sm:text-3xl"
+                  style="line-height: 2.25rem"
+                  >{{ question.sum }} =</bdi
+                >
+                @if (given()[index] !== undefined) {
+                  <span
+                    role="status"
+                    class="flex items-center gap-4 font-display text-3xl"
+                    style="line-height: 2.25rem"
+                  >
+                    <span [class.line-through]="given()[index] !== question.right">{{ given()[index] }}</span>
+                    @if (given()[index] !== question.right) {
+                      <span class="text-accent">{{ question.right }}</span>
+                    }
+                    <span class="sr-only">{{
+                      t(given()[index] === question.right ? 'landing.right' : 'landing.wrong')
+                    }}</span>
+                  </span>
+                } @else {
+                  <span
+                    role="group"
+                    class="flex items-center gap-1"
+                    style="height: 2.25rem"
+                    [attr.aria-label]="question.sum"
+                  >
+                    @for (answer of question.answers; track answer) {
+                      <button
+                        type="button"
+                        class="h-8 min-w-12 cursor-pointer rounded-full border-2 border-border-strong bg-surface px-3 font-display text-xl leading-none text-fg focus-ring hover:border-fg"
+                        (click)="handleAnswer(index, answer)"
+                      >
+                        {{ answer }}
+                      </button>
+                    }
+                  </span>
+                }
+              </span>
+            </li>
+          }
+        </ol>
+        @if (isDone()) {
+          <p role="status" class="mt-[2.25rem] ps-[4.25rem] font-display text-3xl text-accent">
+            {{ t(mark() === sums.length ? 'landing.full' : 'landing.almost') }}
+          </p>
+        }
+      </div>
+    </section>
+    <section class="bg-fg text-fg-inverse">
+      <ul class="mx-auto grid w-full max-w-6xl gap-x-12 gap-y-12 px-5 py-20 md:grid-cols-3">
+        @for (part of parts; track part) {
+          <li>
+            <h2 class="font-display text-4xl text-balance">{{ t('landing.parts.' + part + '.title') }}</h2>
+            <p class="mt-3 text-lg text-pretty">{{ t('landing.parts.' + part + '.text') }}</p>
+          </li>
+        }
+      </ul>
+    </section>
+    <section class="mx-auto flex w-full max-w-6xl flex-col items-start gap-6 px-5 py-20">
+      <h2 class="max-w-3xl font-display text-5xl text-balance text-fg">{{ t('landing.end') }}</h2>
+      <div class="flex flex-wrap gap-3">
+        <a appButton size="lg" routerLink="/demo" class="h-12! px-6! text-md!">{{ t('landing.open') }}</a>
+        <a appButton size="lg" variant="outline" routerLink="/auth/sign-up" class="h-12! px-6! text-md!">{{
+          t('auth.signUp.title')
+        }}</a>
+      </div>
+    </section>
+  </main>
+</ng-container>

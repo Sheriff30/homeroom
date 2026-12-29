@@ -1,0 +1,104 @@
+<div *transloco="let t" class="grid gap-10 lg:grid-cols-[1fr_20rem]">
+  <section>
+    <h2 class="sr-only">{{ t('class.students') }}</h2>
+    @if (students.error()) {
+      <app-load-failed (again)="students.reload()" />
+    } @else if (!students.hasValue()) {
+      <app-skeleton class="h-72 rounded-lg" />
+    } @else {
+      <ul class="flex flex-col">
+        @for (student of students.value(); track student.id) {
+          <li class="flex items-center gap-2 border-b border-border py-1.5">
+            <bdi class="min-w-0 grow truncate text-fg">{{ student.name }}</bdi>
+            <button
+              appButton
+              type="button"
+              variant="ghost"
+              [attr.aria-label]="t('students.linkOf', { name: student.name })"
+              (click)="handleLink(student)"
+            >
+              <svg lucideLink aria-hidden="true"></svg>
+              <span class="max-sm:hidden">{{ t('students.link') }}</span>
+            </button>
+            <button
+              appButton
+              type="button"
+              variant="ghost"
+              size="icon"
+              [attr.aria-label]="t('students.remove', { name: student.name })"
+              (click)="handleRemove(student)"
+            >
+              <svg lucideTrash2 aria-hidden="true"></svg>
+            </button>
+          </li>
+        } @empty {
+          <li class="text-fg-muted">{{ t('students.emptyTitle') }}</li>
+        }
+      </ul>
+    }
+  </section>
+  <div class="flex flex-col gap-10">
+    <form class="flex flex-col gap-3" (submit)="$event.preventDefault(); handleAdd()">
+      <app-field [label]="t('students.add')" [hint]="t('students.hint')">
+        <textarea
+          #list
+          appInput
+          dir="auto"
+          class="h-40!"
+          [value]="pasted()"
+          (input)="pasted.set(list.value)"
+        ></textarea>
+      </app-field>
+      <button appButton type="submit" size="lg" [disabled]="!names().length" [isBusy]="change.isBusy()">
+        {{ t('students.save', { count: names().length }) }}
+      </button>
+    </form>
+    <section class="flex flex-col gap-3">
+      <h2 class="font-semibold text-fg">{{ t('lessons.title') }}</h2>
+      <ul class="flex flex-col">
+        @for (lesson of found().lessons; track lesson.id) {
+          <li class="flex items-center gap-3 border-b border-border py-1 text-sm text-fg">
+            <span class="w-20" [class.font-semibold]="lesson.weekday === todayIs">{{
+              formats.date(weekdays[lesson.weekday - 1]?.date ?? '', 'weekday')
+            }}</span>
+            <bdi dir="ltr" class="tabular-nums">{{ lesson.starts }}–{{ lesson.ends }}</bdi>
+            <bdi class="text-fg-muted">{{ lesson.room }}</bdi>
+            <button
+              appButton
+              type="button"
+              variant="ghost"
+              size="icon"
+              class="ms-auto"
+              [attr.aria-label]="t('lessons.remove')"
+              (click)="handleLessonGone(lesson.id)"
+            >
+              <svg lucideX aria-hidden="true"></svg>
+            </button>
+          </li>
+        }
+      </ul>
+      <form
+        class="grid grid-cols-2 gap-2"
+        (submit)="$event.preventDefault(); handleLesson(weekday.value, starts.value, ends.value, room)"
+      >
+        <select #weekday appInput [attr.aria-label]="t('lessons.day')">
+          @for (each of weekdays; track each.weekday) {
+            <option [value]="each.weekday">{{ formats.date(each.date, 'weekday') }}</option>
+          }
+        </select>
+        <input
+          #room
+          appInput
+          type="text"
+          maxlength="20"
+          autocomplete="off"
+          [attr.aria-label]="t('lessons.room')"
+          [placeholder]="t('lessons.room')"
+        />
+        <input #starts appInput type="time" value="08:00" [attr.aria-label]="t('lessons.starts')" />
+        <input #ends appInput type="time" value="08:45" [attr.aria-label]="t('lessons.ends')" />
+        <button appButton type="submit" variant="outline" class="col-span-2">{{ t('lessons.add') }}</button>
+      </form>
+    </section>
+  </div>
+</div>

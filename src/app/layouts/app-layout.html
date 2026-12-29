@@ -1,0 +1,33 @@
+<ng-container *transloco="let t">
+  <a
+    href="#main"
+    class="sr-only z-60 rounded-md bg-fg px-3 py-2 text-fg-inverse focus:not-sr-only focus:fixed focus:start-3 focus:top-3"
+    (click)="$event.preventDefault(); main.focus()"
+  >
+    {{ t('app.skip') }}
+  </a>
+  <div class="flex min-h-dvh">
+    <aside class="shrink-0 border-e border-border bg-surface-sunken md:w-56">
+      <div class="md:sticky md:top-0 md:flex md:h-dvh md:flex-col md:gap-6 md:p-3">
+        <a routerLink="/app" class="rounded-md p-2 focus-ring max-md:hidden"><app-logo /></a>
+        <app-nav-links />
+      </div>
+    </aside>
+    <div class="flex min-w-0 grow flex-col">
+      <header class="flex h-14 items-center gap-1 px-4 md:px-8">
+        <a routerLink="/app" class="rounded-md focus-ring md:hidden"><app-logo /></a>
+        <app-preferences class="ms-auto" />
+        <app-account-menu class="ms-2 flex" />
+      </header>
+      <app-guest-banner />
+      <main
+        #main
+        id="main"
+        tabindex="-1"
+        class="mx-auto w-full max-w-6xl grow px-4 py-6 outline-none max-md:pb-24 md:px-8 md:py-8"
+      >
+        <router-outlet />
+      </main>
+    </div>
+  </div>
+</ng-container>

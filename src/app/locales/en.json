@@ -1,0 +1,228 @@
+{
+  "app": {
+    "name": "Homeroom",
+    "skip": "Skip to content",
+    "toLight": "Use the light theme",
+    "toDark": "Use the dark theme"
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "notification": "Notification",
+    "page": "Page {page}",
+    "nextPage": "Next page",
+    "previousPage": "Previous page",
+    "pages": "Pages",
+    "loadFailed": "We couldn’t load this.",
+    "save": "Save",
+    "delete": "Delete"
+  },
+  "nav": {
+    "main": "Main menu",
+    "open": "Open the menu",
+    "settings": "Settings",
+    "today": "Today",
+    "classes": "Classes"
+  },
+  "account": {
+    "open": "{name}’s account",
+    "signOut": "Sign out",
+    "guest": "Guest",
+    "leaveDemo": "Leave the demo"
+  },
+  "landing": {
+    "title": "Pens out, please",
+    "text": "Homeroom is a teacher’s book: who’s here, who got what, and what’s for tomorrow. Families read along.",
+    "open": "Open the book",
+    "name": "Name: you",
+    "right": "right",
+    "wrong": "wrong",
+    "full": "Excellent!",
+    "almost": "Nearly. Have another look.",
+    "parts": {
+      "register": {
+        "title": "The register, in ten seconds",
+        "text": "Everyone is here until you say otherwise. Tap the two who aren’t."
+      },
+      "marks": {
+        "title": "Marks as fast as you read them",
+        "text": "Type a number, press Enter, next paper. The averages follow by themselves."
+      },
+      "family": {
+        "title": "Families read along",
+        "text": "One link for each child: marks, attendance and homework. No account, and nobody else’s child."
+      }
+    },
+    "end": "7B is waiting, and someone is late again."
+  },
+  "auth": {
+    "name": "Your name",
+    "email": "Email",
+    "password": "Password",
+    "login": {
+      "title": "Sign in",
+      "text": "Welcome back. Sign in to continue.",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "new": "New here?"
+    },
+    "signUp": {
+      "title": "Create an account",
+      "text": "It takes a minute.",
+      "submit": "Create the account",
+      "have": "Already have an account?",
+      "confirm": "Check {email} for a link to confirm your account, then sign in."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "text": "Enter your email and we’ll send you a link to choose a new one.",
+      "submit": "Send the link",
+      "sent": "If there is an account for {email}, a link is on its way.",
+      "back": "Back to signing in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "password": "New password",
+      "submit": "Save the password",
+      "again": "Send a new link"
+    }
+  },
+  "errors": {
+    "required": "This can’t be empty.",
+    "email": "Enter a valid email address.",
+    "minLength": "Use at least {minLength} characters.",
+    "maxLength": "Use {maxLength} characters at most.",
+    "badCredentials": "The email or password is incorrect.",
+    "weakPassword": "That password is too easy to guess. Try a longer one.",
+    "expiredLink": "This link has expired or was already used. Ask for a new one.",
+    "connection": "That didn’t go through. Check your connection and try again.",
+    "min": "{min} or more.",
+    "max": "{max} at most."
+  },
+  "settings": {
+    "text": "How the app looks and reads.",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "language": "Language"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "It may have moved, or the address has a typo.",
+    "home": "Go home"
+  },
+  "demo": {
+    "title": "Demo",
+    "open": "Try the demo, no account needed",
+    "banner": "This is a demo only you can see.",
+    "loading": "Setting up your demo…",
+    "failed": "The demo couldn’t start",
+    "failedText": "Check your connection and try again."
+  },
+  "marks": {
+    "here": "Here",
+    "late": "Late",
+    "away": "Away",
+    "short": {
+      "here": "✓",
+      "late": "L",
+      "away": "A"
+    }
+  },
+  "today": {
+    "lessons": "Today’s lessons",
+    "room": "Room {room}",
+    "free": "No lessons today. Enjoy it.",
+    "noClasses": "Your timetable starts here.",
+    "homework": "Homework due",
+    "noHomework": "Nothing is due.",
+    "away": "Often away",
+    "awayFor": "{count} days away | {count} day away | {count} days away",
+    "nobodyAway": "Nobody. Good."
+  },
+  "classes": {
+    "text": "One book for each class.",
+    "add": "New class",
+    "name": "Class",
+    "subject": "Subject",
+    "students": "No students yet | {count} student | {count} students",
+    "emptyTitle": "No classes yet",
+    "emptyText": "Start with a name and a subject, then paste your list of students."
+  },
+  "class": {
+    "parts": "Parts of the class",
+    "register": "Register",
+    "marks": "Marks",
+    "homework": "Homework",
+    "students": "Students and lessons",
+    "remove": "Delete the class",
+    "removeAsk": "Delete {name}?",
+    "removeText": "Its students, marks and register go with it. This can’t be undone.",
+    "gone": "No such class"
+  },
+  "register": {
+    "before": "The day before",
+    "after": "The day after",
+    "today": "Today",
+    "count": "{here} of {all} here",
+    "save": "Save the register",
+    "saved": "Saved",
+    "done": "The register is saved."
+  },
+  "gradebook": {
+    "help": "Write a mark and press Enter to go to the next student.",
+    "title": "New test",
+    "outOf": "Out of",
+    "day": "Day",
+    "add": "Add",
+    "of": "of {points}",
+    "average": "Average",
+    "class": "The class",
+    "cell": "{name}, {title}, of {points}",
+    "wrong": "A mark is a number, no higher than the test allows.",
+    "remove": "Delete {title}",
+    "removeAsk": "Delete {title}?",
+    "removeText": "Everyone’s marks for it go too. This can’t be undone."
+  },
+  "homework": {
+    "title": "What to do",
+    "hint": "Families see it on their page.",
+    "due": "Due",
+    "set": "Set it",
+    "none": "No homework yet.",
+    "remove": "Delete “{title}”"
+  },
+  "students": {
+    "name": "Student",
+    "add": "Add students",
+    "hint": "One name on each line. Paste your list.",
+    "save": "Add | Add {count} student | Add {count} students",
+    "link": "Family’s link",
+    "linkOf": "Copy the link for {name}’s family",
+    "copied": "Copied. Send it to the family.",
+    "notCopied": "Your browser didn’t allow copying.",
+    "remove": "Remove {name}",
+    "removeAsk": "Remove {name}?",
+    "removeText": "Their marks and attendance go too. This can’t be undone.",
+    "emptyTitle": "Nobody in this class yet",
+    "emptyText": "Add the students first, under “Students and lessons”."
+  },
+  "lessons": {
+    "title": "Lessons",
+    "day": "Day",
+    "starts": "From",
+    "ends": "To",
+    "room": "Room",
+    "add": "Add a lesson",
+    "remove": "Remove the lesson",
+    "backwards": "The lesson ends before it starts."
+  },
+  "family": {
+    "title": "How it’s going",
+    "noMarks": "No marks yet.",
+    "there": "There {share} of the time",
+    "gone": "This link leads nowhere",
+    "goneText": "Ask the teacher for a new one."
+  }
+}

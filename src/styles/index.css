@@ -1,0 +1,112 @@
+@import '@fontsource/aref-ruqaa/700.css';
+@import '@fontsource-variable/lexend';
+@import '@fontsource-variable/vazirmatn';
+@import '@fontsource-variable/spline-sans-mono';
+@import '@fontsource/patrick-hand/400.css';
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@angular/cdk/overlay-prebuilt.css';
+
+@import './palette.css';
+@import './tokens.css';
+@import './accent.css';
+@import './theme.css';
+@import './utilities.css';
+@import './motion.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-brand-sans: 'Lexend Variable';
+  --font-brand-arabic: 'Vazirmatn Variable';
+  --font-brand-mono: 'Spline Sans Mono Variable';
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-fg;
+  }
+
+  [dir='rtl'] body {
+    line-height: 1.7;
+  }
+}
+
+@theme inline {
+  --font-display: 'Patrick Hand', var(--font-brand-arabic), system-ui, sans-serif;
+}
+
+@theme inline {
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* The landing page's own sizes. */
+  --text-5xl: 3.25rem;
+  --text-5xl--line-height: 1.05;
+  --text-6xl: 4rem;
+  --text-6xl--line-height: 1.02;
+  --text-7xl: 5rem;
+  --text-7xl--line-height: 0.98;
+}
+
+/* The teacher's hand writes ruqaa in Arabic. */
+[dir='rtl'] .font-display {
+  font-family: 'Aref Ruqaa', 'Patrick Hand', serif;
+  font-weight: 700;
+  font-synthesis: none;
+}
+
+/* A page of an exercise book: feint lines and a red margin. */
+@utility exercise-page {
+  --line: 2.25rem;
+
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(
+      to right,
+      transparent calc(var(--margin) - 1px),
+      var(--margin-ink) 0 calc(var(--margin) + 1px),
+      transparent 0
+    ),
+    linear-gradient(transparent calc(100% - 1px), var(--border) 0);
+  background-size:
+    100% 100%,
+    100% var(--line);
+  line-height: var(--line);
+
+  --margin: 3.25rem;
+  --margin-ink: color-mix(in oklab, var(--accent) 45%, transparent);
+
+  [dir='rtl'] & {
+    background-image:
+      linear-gradient(
+        to left,
+        transparent calc(var(--margin) - 1px),
+        var(--margin-ink) 0 calc(var(--margin) + 1px),
+        transparent 0
+      ),
+      linear-gradient(transparent calc(100% - 1px), var(--border) 0);
+  }
+}
+
+/* The red pen at work. */
+@utility pen {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pen 450ms ease-out backwards;
+  }
+}
+
+@keyframes pen {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

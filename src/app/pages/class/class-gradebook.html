@@ -1,0 +1,123 @@
+<div *transloco="let t" class="flex flex-col gap-6">
+  @if (found.error()) {
+    <app-load-failed (again)="found.reload()" />
+  } @else if (!found.hasValue()) {
+    <app-skeleton class="h-96 rounded-lg" />
+  } @else if (!found.value().students.length) {
+    <app-empty [title]="t('students.emptyTitle')" [text]="t('students.emptyText')" />
+  } @else {
+    @if (tests().length) {
+      <div
+        class="overflow-x-auto rounded-lg border border-border bg-surface"
+        tabindex="0"
+        role="region"
+        [attr.aria-label]="t('class.marks')"
+      >
+        <table class="w-full border-collapse text-fg">
+          <caption class="sr-only">
+            {{
+              t('gradebook.help')
+            }}
+          </caption>
+          <thead>
+            <tr class="border-b-2 border-border align-bottom">
+              <th scope="col" class="sticky start-0 bg-surface px-4 py-3 text-start text-sm font-medium text-fg-muted">
+                {{ t('students.name') }}
+              </th>
+              @for (test of tests(); track test.id) {
+                <th scope="col" class="group min-w-24 px-2 py-3 text-center text-sm font-medium">
+                  <span class="flex items-center justify-center gap-1">
+                    <bdi class="break-words">{{ test.title }}</bdi>
+                    <button
+                      type="button"
+                      class="cursor-pointer rounded-sm text-fg-muted opacity-0 focus-ring group-hover:opacity-100 focus-visible:opacity-100"
+                      [attr.aria-label]="t('gradebook.remove', { title: test.title })"
+                      (click)="handleRemove(test)"
+                    >
+                      <svg lucideX aria-hidden="true" class="size-3.5"></svg>
+                    </button>
+                  </span>
+                  <span class="block text-xs font-normal text-fg-muted">{{
+                    t('gradebook.of', { points: test.outOf })
+                  }}</span>
+                </th>
+              }
+              <th scope="col" class="px-4 py-3 text-end text-sm font-medium text-fg-muted">
+                {{ t('gradebook.average') }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (student of found.value().students; track student.id; let row = $index) {
+              <tr class="border-b border-border">
+                <th scope="row" class="sticky start-0 max-w-44 truncate bg-surface px-4 py-1.5 text-start font-normal">
+                  <bdi>{{ student.name }}</bdi>
+                </th>
+                @for (test of tests(); track test.id; let column = $index) {
+                  @let points = pointsOf(test.id, student.id);
+                  <td class="p-1 text-center">
+                    <input
+                      #cell
+                      type="text"
+                      inputmode="decimal"
+                      dir="ltr"
+                      autocomplete="off"
+                      class="h-9 w-16 rounded-md bg-transparent text-center font-display text-2xl focus-ring hover:bg-hover aria-invalid:bg-danger-subtle"
+                      [class]="look(points === null ? null : points / test.outOf)"
+                      [attr.data-column]="column"
+                      [value]="points ?? ''"
+                      [attr.aria-label]="
+                        t('gradebook.cell', { name: student.name, title: test.title, points: test.outOf })
+                      "
+                      [attr.aria-invalid]="wrong() === test.id + ' ' + student.id || null"
+                      (change)="handleScore(test, student.id, cell)"
+                      (keydown.enter)="handleEnter($event, column, row)"
+                    />
+                  </td>
+                }
+                @let average = averages().ofStudents.get(student.id);
+                <td class="px-4 text-end font-semibold tabular-nums" [class]="look(average)">
+                  {{ average === null || average === undefined ? '–' : formats.percent(average) }}
+                </td>
+              </tr>
+            }
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" class="sticky start-0 bg-surface px-4 py-3 text-start text-sm font-medium text-fg-muted">
+                {{ t('gradebook.class') }}
+              </th>
+              @for (test of tests(); track test.id) {
+                @let average = averages().ofTests.get(test.id);
+                <td class="py-3 text-center text-sm font-semibold tabular-nums">
+                  {{ average === null || average === undefined ? '–' : formats.percent(average) }}
+                </td>
+              }
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      @if (wrong()) {
+        <p role="alert" class="text-sm text-danger">{{ t('gradebook.wrong') }}</p>
+      }
+    }
+    <form [formRoot]="form" class="flex flex-col gap-3">
+      <app-form-error [kind]="problem()" class="empty:hidden" />
+      <div class="flex flex-wrap items-start gap-3">
+        <app-field class="min-w-48 grow sm:max-w-72" [label]="t('gradebook.title')" [control]="form.title"
+          ><input appInput type="text" dir="auto" autocomplete="off" [formField]="form.title"
+        /></app-field>
+        <app-field class="w-24" [label]="t('gradebook.outOf')" [control]="form.outOf"
+          ><input appInput type="number" step="1" dir="ltr" [formField]="form.outOf"
+        /></app-field>
+        <app-field class="w-40" [label]="t('gradebook.day')" [control]="form.heldOn"
+          ><input appInput type="date" [formField]="form.heldOn"
+        /></app-field>
+        <button appButton type="submit" variant="outline" class="mt-6.5" [isBusy]="form().submitting()">
+          <svg lucidePlus aria-hidden="true"></svg>{{ t('gradebook.add') }}
+        </button>
+      </div>
+    </form>
+  }
+</div>
