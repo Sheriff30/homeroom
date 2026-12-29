@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 
 import { Logo } from '@/shared/logo';
+import { MadeBy } from '@/shared/made-by';
 import { Preferences } from '@/shared/preferences';
 import { RedMark } from '@/shared/red-mark';
 import { RedTick } from '@/shared/red-tick';
@@ -18,7 +19,7 @@ const SUMS = [
 
 @Component({
   selector: 'app-landing',
-  imports: [AppButton, Logo, Preferences, RedMark, RedTick, RouterLink, TranslocoDirective],
+  imports: [AppButton, Logo, MadeBy, Preferences, RedMark, RedTick, RouterLink, TranslocoDirective],
   templateUrl: './landing.html',
   host: { class: 'flex min-h-dvh flex-col overflow-x-clip' },
 })
