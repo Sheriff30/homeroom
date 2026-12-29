@@ -2,7 +2,7 @@
 
 A teacher’s book: the register, the marks, the homework, and a page for each family.
 
-**Live:** https://LIVE
+**Live:** https://homeroom-ten.vercel.app
 
 ## What it does
 
